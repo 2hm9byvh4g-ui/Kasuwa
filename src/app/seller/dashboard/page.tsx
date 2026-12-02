@@ -18,7 +18,7 @@ export default async function SellerDashboardPage() {
   const rows = products ?? [];
   const { count: totalCount } = await supabase.from("products").select("id", { count: "exact", head: true }).eq("shop_id", shop.id);
   const { count: draftCount } = await supabase.from("products").select("id", { count: "exact", head: true }).eq("shop_id", shop.id).eq("status", "draft");
-  const stockCount = rows.reduce((sum, product) => sum + (product.inventory?.[0]?.quantity ?? 0), 0);
+  const stockCount = rows.reduce((sum, product) => sum + (product.inventory?.quantity ?? 0), 0);
 
   return (
     <main className="seller-dashboard">
@@ -30,7 +30,7 @@ export default async function SellerDashboardPage() {
           {shop.status !== "active" && <div className="seller-notice"><b>Your shop is awaiting review.</b><span>You can prepare product drafts now. They will not appear publicly until your shop is approved.</span></div>}
           <div className="seller-stats"><article><span>Total products</span><b>{totalCount ?? 0}</b><small>All product drafts and listings</small></article><article><span>Draft products</span><b>{draftCount ?? 0}</b><small>Not published to buyers</small></article><article><span>Units in stock</span><b>{stockCount}</b><small>Across the latest 8 products</small></article></div>
           <div className="seller-section-title"><div><h2>Recent products</h2><p>Your latest product records</p></div><Link href="/seller/products">View all →</Link></div>
-          {rows.length ? <div className="seller-product-list">{rows.map(product => <article className="seller-product-row" key={product.id}><div className="seller-product-thumb">{product.product_images?.[0]?.image_url ? <img src={product.product_images[0].image_url} alt="" /> : "📦"}</div><div className="seller-product-name"><b>{product.name}</b><small>{naira(product.price_kobo)}</small></div><span className={`seller-status status-${product.status}`}>{product.status}</span><span className="seller-stock">{product.inventory?.[0]?.quantity ?? 0} in stock</span></article>)}</div> : <div className="seller-empty"><div>📦</div><h3>Your product shelf is empty</h3><p>Add your first product to start building your shop catalogue.</p><Link className="auth-submit auth-link-button" href="/seller/products/new">Add your first product</Link></div>}
+          {rows.length ? <div className="seller-product-list">{rows.map(product => <article className="seller-product-row" key={product.id}><div className="seller-product-thumb">{product.product_images?.[0]?.image_url ? <img src={product.product_images[0].image_url} alt="" /> : "📦"}</div><div className="seller-product-name"><b>{product.name}</b><small>{naira(product.price_kobo)}</small></div><span className={`seller-status status-${product.status}`}>{product.status}</span><span className="seller-stock">{product.inventory?.quantity ?? 0} in stock</span></article>)}</div> : <div className="seller-empty"><div>📦</div><h3>Your product shelf is empty</h3><p>Add your first product to start building your shop catalogue.</p><Link className="auth-submit auth-link-button" href="/seller/products/new">Add your first product</Link></div>}
           <p className="seller-footnote">Sales, orders and profit reports will appear here after the marketplace ordering system is built.</p>
         </section>
       </div>
