@@ -138,6 +138,45 @@ export type Database = {
           },
         ]
       }
+      order_status_events: {
+        Row: {
+          actor_user_id: string | null
+          created_at: string
+          from_status: string
+          id: string
+          note: string | null
+          order_id: string
+          to_status: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_user_id?: string | null
+          created_at?: string
+          from_status: string
+          id?: string
+          note?: string | null
+          order_id: string
+          to_status: string
+        }
+        Update: {
+          actor_user_id?: string | null
+          created_at?: string
+          from_status?: string
+          id?: string
+          note?: string | null
+          order_id?: string
+          to_status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_status_events_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       orders: {
         Row: {
           address_line: string
@@ -447,18 +486,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      seller_update_order_status: {
-        Args: {
-          p_order_id: string
-          p_new_status: string
-          p_note?: string | null
-        }
-        Returns: {
-          order_id: string
-          order_number: string
-          status: string
-        }[]
-      }
       checkout_create_orders: {
         Args: {
           p_address_line: string
@@ -474,6 +501,14 @@ export type Database = {
           order_number: string
           shop_name: string
           total_kobo: number
+        }[]
+      }
+      seller_update_order_status: {
+        Args: { p_new_status: string; p_note?: string; p_order_id: string }
+        Returns: {
+          order_id: string
+          order_number: string
+          status: string
         }[]
       }
     }
