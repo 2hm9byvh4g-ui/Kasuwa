@@ -1,0 +1,9 @@
+import { createClient } from "@/lib/supabase/server";
+import { reviewShop } from "../actions";
+
+export default async function AdminShopsPage({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
+  const params = await searchParams;
+  const supabase = await createClient();
+  const { data: shops } = await supabase.from("shops").select("id,name,slug,city,state,phone,status,created_at").order("created_at", { ascending: false });
+  return <><div className="seller-heading"><div><div className="kicker">SELLER VERIFICATION</div><h1>Shop approvals</h1><p>Approve, suspend or close seller shops.</p></div></div>{params.saved && <div className="seller-notice"><b>Shop status updated.</b></div>}{params.error && <div className="auth-message">We could not update that shop. Please try again.</div>}{shops?.length ? <div className="seller-admin-list">{shops.map(shop=><article className="seller-admin-card" key={shop.id}><div className="seller-admin-card-head"><div><b>{shop.name}</b><small>{[shop.city,shop.state].filter(Boolean).join(", ") || "Location not provided"} · {shop.phone || "No phone"} </small></div><span className={`seller-status status-${shop.status}`}>{shop.status}</span></div><small className="seller-admin-meta">Applied {new Date(shop.created_at).toLocaleDateString("en-NG")}</small><form action={reviewShop} className="seller-admin-form"><input type="hidden" name="shop_id" value={shop.id}/><button name="status" value="active" disabled={shop.status==="active"}>Approve shop</button><button name="status" value="suspended" disabled={shop.status==="suspended"}>Suspend</button><button name="status" value="closed" disabled={shop.status==="closed"}>Close shop</button></form></article>)}</div>:<div className="seller-empty"><h3>No shop applications yet</h3><p>New seller applications will appear here.</p></div>}</>;
+}
