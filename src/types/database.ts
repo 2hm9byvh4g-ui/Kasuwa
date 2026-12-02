@@ -155,6 +155,51 @@ export type Database = {
           },
         ]
       }
+      disputes: {
+        Row: {
+          admin_note: string | null
+          created_at: string
+          description: string
+          id: string
+          issue_type: string
+          order_id: string
+          raised_by: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          created_at?: string
+          description: string
+          id?: string
+          issue_type: string
+          order_id: string
+          raised_by: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          admin_note?: string | null
+          created_at?: string
+          description?: string
+          id?: string
+          issue_type?: string
+          order_id?: string
+          raised_by?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "disputes_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       inventory: {
         Row: {
           low_stock_threshold: number
