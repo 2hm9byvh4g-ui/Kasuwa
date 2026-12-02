@@ -1,0 +1,35 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+
+export default async function AccountPage() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("display_name")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  async function signOut() {
+    "use server";
+    const client = await createClient();
+    await client.auth.signOut();
+    redirect("/");
+  }
+
+  return (
+    <main className="auth-page">
+      <Link href="/" className="auth-brand"><span className="mark">K</span>KASUWA</Link>
+      <section className="auth-card">
+        <div className="kicker">YOUR KASUWA ACCOUNT</div>
+        <h1>Hello, {profile?.display_name || user.email}</h1>
+        <p>Your account is active. Shopping orders and seller tools will be added to this space as development continues.</p>
+        <Link className="auth-submit auth-link-button" href="/">Explore marketplace</Link>
+        <form action={signOut}><button className="auth-secondary">Sign out</button></form>
+      </section>
+    </main>
+  );
+}
