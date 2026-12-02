@@ -447,6 +447,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      seller_update_order_status: {
+        Args: {
+          p_order_id: string
+          p_new_status: string
+          p_note?: string | null
+        }
+        Returns: {
+          order_id: string
+          order_number: string
+          status: string
+        }[]
+      }
       checkout_create_orders: {
         Args: {
           p_address_line: string
