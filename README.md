@@ -4,31 +4,44 @@
 
 ## Current development status
 
-### Completed
-- Responsive marketplace storefront prototype with category navigation, client-side search and sample listings.
-- Supabase PostgreSQL foundation with profiles, user roles, shops, categories, products, product images, inventory and stock movement tables.
-- Row Level Security policies for buyer profiles, seller-owned shops, products and inventory.
-- Automatic buyer profile and buyer role creation after Supabase Auth registration.
-- Supabase browser and server clients with session refresh middleware.
-- Email/password registration, sign-in, email confirmation callback and protected account page.
-- Seller onboarding form that creates a pending shop profile for the signed-in user.
-- Homepage account and seller navigation connected to the authentication and onboarding routes.
-- Supabase security/performance review; corrected overlapping product-image access policies.
+KASUWA is an active prototype. The codebase includes the following workflows:
 
-### Not yet available
-- Product upload and product image storage interface.
-- Live cart, checkout, orders or payments.
-- Courier dispatch and tracking.
-- Publicly approved seller verification workflow.
-- Production deployment and end-to-end testing.
+### Implemented in code
+- Mobile-responsive marketplace storefront with sample listings and category filtering.
+- Supabase Auth registration, login, email callback and protected account page.
+- Buyer profiles and role-based access foundation.
+- Seller onboarding with pending shop applications.
+- Seller dashboard, product draft creation, product catalogue and inventory foundation.
+- Admin shop approval and product moderation screens.
+- Admin account permissions for seller and courier roles.
+- Seller order management and delivery request workflow.
+- Admin courier assignment and courier delivery-status dashboard.
+- Buyer order history, delivery tracking and delivery event history.
+- Buyer dispute reporting and admin dispute review.
+- Supabase Row Level Security policies for core tables and dispute access.
+- Automated GitHub Actions checks for TypeScript, ESLint and Next.js production build.
 
-**Important:** products, shops, ratings and prices currently shown on the homepage are illustrative demo data. The site does not accept live orders or payments.
+### Still required before a public launch
+- Run and resolve the first CI checks; a committed workflow is not proof that the build passes.
+- Complete an end-to-end test using separate buyer, seller, admin and courier accounts.
+- Verify every database policy and server-side action, including role changes and shop/product approval.
+- Complete product image upload/storage testing and failure cleanup.
+- Implement and test a real payment-provider integration before accepting online payments.
+- Connect real delivery partners and verify their operating areas, fees and service terms.
+- Add operational monitoring, backups, support processes, privacy notices, terms and refund policies.
+- Confirm hosting and Supabase free-tier limits and commercial-use terms before relying on them.
 
-## Stack
+**Important:** Sample homepage products and prices are illustrative. A successful code build does not mean payments, courier services or real marketplace fulfilment are live. Do not collect customer payments until payment and order workflows have been tested and approved for launch.
+
+## Technology
 - Next.js 15 App Router + TypeScript
+- React 19
 - Tailwind CSS v4
-- Supabase Auth + PostgreSQL + Row Level Security
-- GitHub repository: https://github.com/2hm9byvh4g-ui/Kasuwa
+- Supabase Auth, PostgreSQL, Storage and Row Level Security
+- GitHub Actions for automated checks
+
+## Repository
+https://github.com/2hm9byvh4g-ui/Kasuwa
 
 ## Environment variables
 
@@ -43,31 +56,33 @@ Get the publishable key from the Supabase project API Keys page. It is designed 
 
 ## Supabase Auth setup
 
-In the Supabase dashboard for the KASUWA project:
-1. Open Authentication → URL Configuration.
-2. Set the Site URL to your actual deployed website URL when deployment is ready.
-3. Add these Redirect URLs:
-   - `http://localhost:3000/auth/callback`
-   - Your deployed URL followed by `/auth/callback` (add it after choosing a hosting domain).
-4. Email confirmation must be enabled if you want users to confirm their email addresses.
+In Supabase Authentication → URL Configuration:
+1. Set the Site URL to the actual deployed website URL after hosting is configured.
+2. Add `http://localhost:3000/auth/callback` for local development.
+3. Add the deployed website URL followed by `/auth/callback` after choosing a domain.
+4. Confirm email templates and confirmation settings before inviting real users.
 
-## Run locally
+## Local development
+
+Install Node.js 22 or later, then:
+
 ```bash
 npm install
-cp .env.example .env.local
+npm run lint
+npx tsc --noEmit
+npm run build
 npm run dev
-``
-Open http://localhost:3000.
+```
 
-## Security notes
-- User roles cannot be self-assigned through the public API.
-- New shops are created with pending status and are not publicly visible until approved.
-- Never commit secrets or expose a Supabase service-role key in browser code.
-- Do not claim escrow, live payments or nationwide delivery coverage until operationally verified.
+Set the two Supabase environment variables before using authenticated pages. The GitHub Actions build uses placeholder public Supabase values only to compile the application; it does not connect to a real project or perform integration tests.
 
-## Next milestones
-1. Product upload and image storage, seller inventory and seller dashboard.
-2. Admin review and shop activation workflow.
-3. Server-validated carts and seller-split orders.
-4. Manual delivery coordination and tracking.
-5. Licensed payment integration after compliance and operations are ready.
+## Security principles
+- Keep the Supabase service-role key out of the browser and Git repository.
+- Enforce authorization in server actions and database Row Level Security.
+- Do not let users grant themselves admin, seller or courier permissions.
+- Keep payment processing server-side and verify provider webhooks.
+- Validate all prices, quantities, ownership and state transitions on the server.
+
+## Product status
+
+KASUWA is not yet a live nationwide marketplace. Seller and courier workflows are prototypes until tested with real approved accounts and real operating partners. Nationwide availability is the ambition, not a claim that delivery is currently available everywhere.
