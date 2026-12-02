@@ -89,6 +89,127 @@ export type Database = {
           },
         ]
       }
+      order_items: {
+        Row: {
+          created_at: string
+          id: string
+          line_total_kobo: number
+          order_id: string
+          product_id: string | null
+          product_name: string
+          quantity: number
+          unit_price_kobo: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          line_total_kobo: number
+          order_id: string
+          product_id?: string | null
+          product_name: string
+          quantity: number
+          unit_price_kobo: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          line_total_kobo?: number
+          order_id?: string
+          product_id?: string | null
+          product_name?: string
+          quantity?: number
+          unit_price_kobo?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          address_line: string
+          buyer_id: string
+          buyer_note: string | null
+          city: string
+          created_at: string
+          delivery_fee_kobo: number
+          id: string
+          order_number: string
+          payment_method: string
+          payment_status: string
+          shipping_name: string
+          shipping_phone: string
+          shop_id: string
+          state: string
+          status: string
+          subtotal_kobo: number
+          total_kobo: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          address_line: string
+          buyer_id: string
+          buyer_note?: string | null
+          city: string
+          created_at?: string
+          delivery_fee_kobo?: number
+          id?: string
+          order_number: string
+          payment_method?: string
+          payment_status?: string
+          shipping_name: string
+          shipping_phone: string
+          shop_id: string
+          state: string
+          status?: string
+          subtotal_kobo: number
+          total_kobo: number
+          updated_at?: string
+        }
+        Update: {
+          address_line?: string
+          buyer_id?: string
+          buyer_note?: string | null
+          city?: string
+          created_at?: string
+          delivery_fee_kobo?: number
+          id?: string
+          order_number?: string
+          payment_method?: string
+          payment_status?: string
+          shipping_name?: string
+          shipping_phone?: string
+          shop_id?: string
+          state?: string
+          status?: string
+          subtotal_kobo?: number
+          total_kobo?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "shops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       product_images: {
         Row: {
           alt_text: string | null
@@ -326,7 +447,23 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      checkout_create_orders: {
+        Args: {
+          p_address_line: string
+          p_buyer_note?: string
+          p_city: string
+          p_items: Json
+          p_shipping_name: string
+          p_shipping_phone: string
+          p_state: string
+        }
+        Returns: {
+          order_id: string
+          order_number: string
+          shop_name: string
+          total_kobo: number
+        }[]
+      }
     }
     Enums: {
       product_status: "draft" | "active" | "hidden" | "rejected" | "archived"
