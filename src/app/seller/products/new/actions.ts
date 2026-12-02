@@ -21,14 +21,16 @@ export async function createProduct(formData: FormData) {
   const condition = String(formData.get("condition") ?? "new");
   const price = Number(String(formData.get("price") ?? "").replace(/,/g, ""));
   const quantity = Number(String(formData.get("quantity") ?? "0"));
-  const photo = formData.get("photo");
+  const photoEntry = formData.get("photo");
+  if (typeof photoEntry === "string" || photoEntry === null) fail("Choose one product photo.");
+  const photo: File = photoEntry;
 
   if (name.length < 2 || name.length > 180) fail("Enter a product name between 2 and 180 characters.");
   if (!Number.isFinite(price) || price <= 0 || price > 1000000000) fail("Enter a valid price in naira.");
   if (!Number.isSafeInteger(Math.round(price * 100))) fail("The product price is too large.");
   if (!Number.isInteger(quantity) || quantity < 0 || quantity > 10000000) fail("Enter a valid stock quantity.");
   if (!["new", "used", "refurbished"].includes(condition)) fail("Choose a valid product condition.");
-  if (!(photo instanceof File) || photo.size === 0) fail("Choose one product photo.");
+  if (photo.size === 0) fail("Choose one product photo.");
   if (photo.size > 5 * 1024 * 1024) fail("The photo must be 5 MB or smaller.");
   const mimeToExt: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
   const extension = mimeToExt[photo.type];
