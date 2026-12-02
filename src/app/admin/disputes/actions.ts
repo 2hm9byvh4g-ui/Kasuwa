@@ -1,0 +1,5 @@
+"use server";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+export async function updateDispute(formData:FormData){const c=await createClient();const {data:{user}}=await c.auth.getUser();if(!user)redirect("/login?next=/admin/disputes");const {data:role}=await c.from("user_roles").select("role").eq("user_id",user.id).eq("role","admin").maybeSingle();if(!role)redirect("/");const id=String(formData.get("dispute_id")??"");const status=String(formData.get("status")??"");const note=String(formData.get("admin_note")??"").trim().slice(0,2000);if(!/^[0-9a-f-]{36}$/i.test(id)||!["investigating","resolved","rejected","open"].includes(status))redirect("/admin/disputes?error=invalid");const {error}=await c.from("disputes").update({status,admin_note:note||null}).eq("id",id);if(error)redirect("/admin/disputes?error=save");revalidatePath("/admin/disputes");revalidatePath("/orders");redirect("/admin/disputes?saved=1");}
