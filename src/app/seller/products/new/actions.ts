@@ -22,8 +22,10 @@ export async function createProduct(formData: FormData) {
   const price = Number(String(formData.get("price") ?? "").replace(/,/g, ""));
   const quantity = Number(String(formData.get("quantity") ?? "0"));
   const photoEntry = formData.get("photo");
-  if (typeof photoEntry === "string" || photoEntry === null) fail("Choose one product photo.");
-  const photo: File = photoEntry;
+  if (photoEntry === null || typeof photoEntry === "string") {
+    redirect("/seller/products/new?error=photo");
+  }
+  const photo = photoEntry;
 
   if (name.length < 2 || name.length > 180) fail("Enter a product name between 2 and 180 characters.");
   if (!Number.isFinite(price) || price <= 0 || price > 1000000000) fail("Enter a valid price in naira.");
