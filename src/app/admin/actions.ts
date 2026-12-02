@@ -16,8 +16,9 @@ async function requireAdmin() {
 export async function reviewShop(formData: FormData) {
   const supabase = await requireAdmin();
   const id = String(formData.get("shop_id") ?? "");
-  const status = String(formData.get("status") ?? "");
-  if (!id || !["active", "suspended", "closed"].includes(status)) redirect("/admin/shops?error=invalid");
+  const statusValue = String(formData.get("status") ?? "");
+  if (!id || !["active", "suspended", "closed"].includes(statusValue)) redirect("/admin/shops?error=invalid");
+  const status = statusValue as "active" | "suspended" | "closed";
   const { error } = await supabase.from("shops").update({ status }).eq("id", id);
   if (error) redirect("/admin/shops?error=save");
   revalidatePath("/admin"); revalidatePath("/admin/shops"); revalidatePath("/seller/dashboard");
@@ -27,8 +28,9 @@ export async function reviewShop(formData: FormData) {
 export async function reviewProduct(formData: FormData) {
   const supabase = await requireAdmin();
   const id = String(formData.get("product_id") ?? "");
-  const status = String(formData.get("status") ?? "");
-  if (!id || !["active", "rejected", "hidden"].includes(status)) redirect("/admin/products?error=invalid");
+  const statusValue = String(formData.get("status") ?? "");
+  if (!id || !["active", "rejected", "hidden"].includes(statusValue)) redirect("/admin/products?error=invalid");
+  const status = statusValue as "active" | "rejected" | "hidden";
   if (status === "active") {
     const { data: product } = await supabase.from("products").select("id,shops(status)").eq("id", id).maybeSingle();
     if (!product || product.shops?.status !== "active") redirect("/admin/products?error=shop");
