@@ -14,7 +14,7 @@ export async function updateSellerOrderStatus(formData:FormData){
  const {data:order,error:readError}=await supabase.from("orders").select("id,status").eq("id",orderId).maybeSingle();
  if(readError||!order)redirect("/seller/orders?error=notfound");
  if(!transitions[order.status]?.includes(next))redirect("/seller/orders?error=transition");
- const {data,error}=await supabase.rpc("seller_update_order_status",{p_order_id:orderId,p_next_status:next,p_note:note||null});
+ const {data,error}=await supabase.rpc("seller_update_order_status",{p_order_id:orderId,p_new_status:next,p_note:note||null});
  if(error||!data)redirect("/seller/orders?error=transition");
  revalidatePath("/seller/orders");revalidatePath("/seller/dashboard");revalidatePath("/orders");
  redirect("/seller/orders?updated=1");
