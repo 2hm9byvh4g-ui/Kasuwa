@@ -27,7 +27,8 @@ export default async function AccountPage() {
         <div className="kicker">YOUR KASUWA ACCOUNT</div>
         <h1>Hello, {profile?.display_name || user.email}</h1>
         <p>Your account is active. Shopping orders and seller tools will be added to this space as development continues.</p>
-        <Link className="auth-submit auth-link-button" href="/">Explore marketplace</Link>
+        <Link className="auth-submit auth-link-button" href="/sell">Open a seller shop</Link>
+        <Link className="auth-back" href="/">Explore marketplace</Link>
         <form action={signOut}><button className="auth-secondary">Sign out</button></form>
       </section>
     </main>
