@@ -12,6 +12,8 @@
 - Supabase browser and server clients with session refresh middleware.
 - Email/password registration, sign-in, email confirmation callback and protected account page.
 - Seller onboarding form that creates a pending shop profile for the signed-in user.
+- Homepage account and seller navigation connected to the authentication and onboarding routes.
+- Supabase security/performance review; corrected overlapping product-image access policies.
 
 ### Not yet available
 - Product upload and product image storage interface.
