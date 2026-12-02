@@ -59,6 +59,102 @@ export type Database = {
           },
         ]
       }
+      deliveries: {
+        Row: {
+          assigned_at: string | null
+          assigned_courier_id: string | null
+          carrier_name: string
+          delivered_at: string | null
+          fee_kobo: number
+          id: string
+          order_id: string
+          picked_up_at: string | null
+          requested_at: string
+          requested_by: string
+          status: string
+          tracking_reference: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_at?: string | null
+          assigned_courier_id?: string | null
+          carrier_name: string
+          delivered_at?: string | null
+          fee_kobo?: number
+          id?: string
+          order_id: string
+          picked_up_at?: string | null
+          requested_at?: string
+          requested_by: string
+          status?: string
+          tracking_reference?: string | null
+          updated_at?: string
+        }
+        Update: {
+          assigned_at?: string | null
+          assigned_courier_id?: string | null
+          carrier_name?: string
+          delivered_at?: string | null
+          fee_kobo?: number
+          id?: string
+          order_id?: string
+          picked_up_at?: string | null
+          requested_at?: string
+          requested_by?: string
+          status?: string
+          tracking_reference?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "deliveries_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      delivery_events: {
+        Row: {
+          actor_user_id: string | null
+          created_at: string
+          delivery_id: string
+          from_status: string | null
+          id: string
+          note: string | null
+          to_status: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_user_id?: string | null
+          created_at?: string
+          delivery_id: string
+          from_status?: string | null
+          id?: string
+          note?: string | null
+          to_status: string
+        }
+        Update: {
+          actor_user_id?: string | null
+          created_at?: string
+          delivery_id?: string
+          from_status?: string | null
+          id?: string
+          note?: string | null
+          to_status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "delivery_events_delivery_id_fkey"
+            columns: ["delivery_id"]
+            isOneToOne: false
+            referencedRelation: "deliveries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       inventory: {
         Row: {
           low_stock_threshold: number
@@ -486,6 +582,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_assign_delivery: {
+        Args: { p_courier_user_id: string; p_delivery_id: string }
+        Returns: boolean
+      }
       checkout_create_orders: {
         Args: {
           p_address_line: string
@@ -501,6 +601,21 @@ export type Database = {
           order_number: string
           shop_name: string
           total_kobo: number
+        }[]
+      }
+      courier_update_delivery_status: {
+        Args: { p_delivery_id: string; p_next_status: string; p_note?: string }
+        Returns: boolean
+      }
+      seller_request_delivery: {
+        Args: {
+          p_carrier_name: string
+          p_fee_kobo?: number
+          p_order_id: string
+        }
+        Returns: {
+          delivery_id: string
+          delivery_status: string
         }[]
       }
       seller_update_order_status: {
