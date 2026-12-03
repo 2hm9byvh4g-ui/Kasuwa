@@ -27,6 +27,7 @@ export default async function AccountPage() {
         <h1>Hello, {profile?.display_name || user.email}</h1>
         <p>Your KASUWA shopping and seller account. View purchases or manage your shop below.</p>
         {adminRole && <Link className="auth-submit auth-link-button" href="/admin">Open admin dashboard</Link>}
+        {adminRole && <Link className="auth-submit auth-link-button" href="/admin">Open admin dashboard</Link>}
         <Link className="auth-submit auth-link-button" href="/orders">View my orders</Link>
         <Link className="auth-back" href="/cart">Open shopping cart</Link>
         <Link className="auth-submit auth-link-button" href="/sell">Open a seller shop</Link>
