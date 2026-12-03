@@ -7,11 +7,10 @@ export default async function AccountPage() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("display_name")
-    .eq("id", user.id)
-    .maybeSingle();
+  const [{ data: profile }, { data: adminRole }] = await Promise.all([
+    supabase.from("profiles").select("display_name").eq("id", user.id).maybeSingle(),
+    supabase.from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin").maybeSingle(),
+  ]);
 
   async function signOut() {
     "use server";
@@ -27,6 +26,7 @@ export default async function AccountPage() {
         <div className="kicker">YOUR KASUWA ACCOUNT</div>
         <h1>Hello, {profile?.display_name || user.email}</h1>
         <p>Your KASUWA shopping and seller account. View purchases or manage your shop below.</p>
+        {adminRole && <Link className="auth-submit auth-link-button" href="/admin">Open admin dashboard</Link>}
         <Link className="auth-submit auth-link-button" href="/orders">View my orders</Link>
         <Link className="auth-back" href="/cart">Open shopping cart</Link>
         <Link className="auth-submit auth-link-button" href="/sell">Open a seller shop</Link>
